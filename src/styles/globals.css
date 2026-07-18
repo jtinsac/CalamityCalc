@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0d12;
+  --color-card: #171a21;
+  --color-primary: #7a3bff;
+  --color-secondary: #00c2ff;
+  --color-gold: #f4c542;
+  --color-danger: #ff5b5b;
+  --color-text: #f5f7fa;
+  --color-muted: #9aa4b2;
+  --font-display: "Cinzel", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(122, 59, 255, 0.35);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.fantasy-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 10%, rgba(122, 59, 255, 0.22), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 85% 20%, rgba(0, 194, 255, 0.14), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(122, 59, 255, 0.1), transparent 55%),
+    linear-gradient(180deg, #0b0d12 0%, #0e1018 45%, #0b0d12 100%);
+  pointer-events: none;
+}
+
+.fantasy-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(5, 6, 10, 0.7) 100%
+  );
+}
